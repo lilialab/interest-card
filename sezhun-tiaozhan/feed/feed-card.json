@@ -1,0 +1,21 @@
+{
+  "AppID": "tt1127679a8f6bc6eb01",
+  "CardAppID": "tt512b2796cf6786e322",
+  "PlanName": "色准挑战",
+  "TemplateType": 5,
+  "TemplateStyleType": 6,
+  "DataFetchMode": "dynamic",
+  "CardBackgroundUrl": "https://lf-aihub.douyinpic.com/obj/developer/card_7724539295142546212_ext/imagex-q75/50fc2da78bf5.png",
+  "BgMusicUrl": "https://lf-aihub.douyinvod.com/obj/developer/card_7703969601052379938_ext/a1a7e4139985.mp3",
+  "Button": "前往落地页",
+  "RecommendReasonPrefix": "色准",
+  "RecommendReasonSuffix": "挑战",
+  "PrimaryColor": "#030c16",
+  "ContentInfoList": [
+    {
+      "PageIndex": "pages/index/index",
+      "PageURL": "https://www.iesdouyin.com/share/microapp/?token=OTQ2NzFBOUJGRjI3NzZqdm9vbHR1&share_channel=copy"
+    }
+  ],
+  "BgmConfig": { "auto_play": true, "landing_behavior": "pause", "bgm_ducking_volume": 0.2 }
+}

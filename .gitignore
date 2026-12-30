@@ -1,0 +1,8 @@
+node_modules/
+.dycard/
+.cursor/
+.scratch/
+vibe_images/
+.artifacts/
+.tmp/
+.agents/

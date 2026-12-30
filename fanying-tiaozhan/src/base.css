@@ -1,0 +1,2 @@
+page { height: 100%; }
+view, text, button, input, textarea, label, scroll-view, image { box-sizing: border-box; }

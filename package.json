@@ -1,0 +1,13 @@
+{
+  "name": "interest-card",
+  "version": "0.1.0",
+  "private": true,
+  "description": "兴趣卡多工程控制台（本地 CLI + skills 外壳）",
+  "type": "module",
+  "scripts": {
+    "ic": "interest-card-cli"
+  },
+  "devDependencies": {
+    "@open-dy/interest-card-cli": "0.1.25"
+  }
+}

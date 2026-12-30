@@ -1,0 +1,21 @@
+{
+  "AppID": "tt3c6e4ad3a22d716001",
+  "CardAppID": "tt4c5b3ae6d218014c22",
+  "PlanName": "反应速度挑战 - 反应速度测试投放计划",
+  "TemplateType": 5,
+  "TemplateStyleType": 6,
+  "DataFetchMode": "dynamic",
+  "CardBackgroundUrl": "https://lf-aihub.douyinpic.com/obj/developer/card_7703969601052379938_ext/ba2ef9c2f076.png",
+  "BgMusicUrl": "https://p9-dy.byteimg.com/obj/5e530005055a255e5ea5",
+  "Button": "开始挑战",
+  "RecommendReasonPrefix": "反应速度",
+  "RecommendReasonSuffix": "挑战",
+  "PrimaryColor": "#093534",
+  "ContentInfoList": [
+    {
+      "PageIndex": "pages/index/index",
+      "PageURL": "https://www.iesdouyin.com/share/microapp/?token=OEM4RUU5RTgwQjk3NzZqdnBhb3Fp&share_channel=copy"
+    }
+  ],
+  "BgmConfig": { "auto_play": true, "landing_behavior": "pause", "bgm_ducking_volume": 0.2 }
+}

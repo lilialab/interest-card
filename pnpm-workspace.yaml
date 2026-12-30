@@ -1,0 +1,2 @@
+minimumReleaseAgeExclude:
+  - '@open-dy/interest-card-cli@0.1.25'

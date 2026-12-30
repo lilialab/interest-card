@@ -1,0 +1,47 @@
+--- a/dist/mini/style.js
++++ b/dist/mini/style.js
+@@ -14,6 +14,7 @@
+                 const appStyleFileName = `app${nativeStyleExt}`;
+                 const commonStyleChunks = viteCompilerContext.commonChunks.map(item => `${item}${nativeStyleExt}`);
+                 const commonStyleFileNames = [];
++                const styleAssetFileNames = new Map();
+                 let appStyleChunk = null;
+                 for (const name in bundle) {
+                     const chunk = bundle[name];
+@@ -23,15 +24,31 @@
+                             for (const item of importedCss) {
+                                 const chunkFileName = chunk.fileName;
+                                 const fileName = chunkFileName.replace(node_path_1.default.extname(chunkFileName), nativeStyleExt);
+-                                bundle[item].fileName = fileName;
+-                                if (fileName === appStyleFileName) {
+-                                    appStyleChunk = bundle[item];
+-                                }
+-                                else if (commonStyleChunks.includes(node_path_1.default.basename(fileName))) {
++                                const fileNames = styleAssetFileNames.get(item) || new Set();
++                                fileNames.add(fileName);
++                                styleAssetFileNames.set(item, fileNames);
++                                if (commonStyleChunks.includes(node_path_1.default.basename(fileName)) && !commonStyleFileNames.includes(fileName)) {
+                                     commonStyleFileNames.push(fileName);
+                                 }
+                             }
+                         }
++                    }
++                }
++                for (const [item, fileNames] of styleAssetFileNames) {
++                    const styleChunk = bundle[item];
++                    const primaryFileName = fileNames.has(appStyleFileName) ? appStyleFileName : fileNames.values().next().value;
++                    styleChunk.fileName = primaryFileName;
++                    for (const fileName of fileNames) {
++                        if (fileName !== primaryFileName) {
++                            this.emitFile({
++                                type: 'asset',
++                                fileName,
++                                source: styleChunk.source
++                            });
++                        }
++                    }
++                    if (primaryFileName === appStyleFileName) {
++                        appStyleChunk = styleChunk;
+                     }
+                 }
+                 // 小程序全局样式文件中引入 common chunks 中的公共样式文件
