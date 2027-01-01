@@ -48,12 +48,12 @@ function createQuestion(prev: Question | null): Question {
 }
 
 function getScoreTitle(score: number): string {
-  if (score >= 800) return "干扰绝缘体·外挂级";
-  if (score >= 600) return "干扰免疫体";
-  if (score >= 300) return "人形干扰过滤器";
-  if (score >= 120) return "抗干扰练习生";
-  if (score >= 40) return "干扰会晃神";
-  return "干扰一戳就破";
+  if (score >= 600) return "传说 · 干扰绝缘体";
+  if (score >= 500) return "大师 · 干扰免疫体";
+  if (score >= 300) return "高手 · 人形干扰过滤器";
+  if (score >= 150) return "熟练 · 抗干扰练习生";
+  if (score >= 50) return "进阶 · 干扰会晃神";
+  return "入门 · 干扰一戳就破";
 }
 
 export default function IndexPage() {

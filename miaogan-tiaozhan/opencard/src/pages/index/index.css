@@ -1,0 +1,668 @@
+.widget-root {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 3.2vh 4.3vw;
+  background: var(--widget-bg);
+  border: 1px solid var(--widget-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.widget-header,
+.widget-footer {
+  display: flex;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
+}
+
+.widget-header {
+  flex-direction: column;
+  width: 100%;
+  margin-bottom: 3.7vh;
+}
+
+.widget-body {
+  box-sizing: border-box;
+  display: flex;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+}
+
+.widget-footer {
+  box-sizing: border-box;
+  flex-direction: column;
+  width: 100%;
+  padding-top: 3.7vh;
+}
+
+.widget-footer .widget-primary-cta {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 10vh;
+  height: 10vh;
+  padding: 0 4.3vw;
+  background: var(--cta-bg, var(--text-primary));
+  border-radius: var(--radius-xl);
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: 10vh;
+}
+
+.widget-primary-cta .widget-primary-cta-text {
+  color: var(--cta-fg, var(--text-inverse));
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.375rem;
+}
+
+.widget-adaptive {
+  display: flex;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+}
+
+.widget-state-message {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5rem;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.widget-root-immersive {
+  position: relative;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  border: 0;
+  border-radius: 0;
+}
+
+.widget-root-immersive .ms-backdrop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.widget-root-immersive .ms-backdrop-glow {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-image: radial-gradient(circle at 50% 48%, rgba(216, 255, 62, 0.14) 0%, rgba(10, 15, 11, 0) 54%);
+  opacity: 0.7;
+}
+
+.widget-root-immersive .ms-backdrop-glow-running {
+  animation: ms-glow-breathe 1.8s ease-in-out infinite;
+}
+
+.widget-root-immersive .ms-edge-ticks {
+  position: absolute;
+  top: 172px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  width: 10px;
+  height: 306px;
+  flex-shrink: 0;
+}
+
+.widget-root-immersive .ms-edge-ticks-left {
+  left: 8px;
+}
+
+.widget-root-immersive .ms-edge-ticks-right {
+  right: 8px;
+  align-items: flex-end;
+}
+
+.widget-root-immersive .ms-edge-tick {
+  width: 10px;
+  height: 1px;
+  background-color: var(--line-subtle);
+  flex-shrink: 0;
+}
+
+.widget-root-immersive .ms-bottom-scrim {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 140px;
+  background-image: linear-gradient(to top, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0) 100%);
+}
+
+.widget-root-immersive .widget-content-immersive {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.widget-root-immersive .ms-body {
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.widget-root-immersive .ms-topbar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 32px;
+  padding: 0 20px;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
+}
+
+.widget-root-immersive .ms-brand {
+  color: var(--text-primary);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
+}
+
+.widget-root-immersive .ms-stage {
+  display: flex;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 0;
+}
+
+.widget-root-immersive .ms-target-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
+}
+
+.widget-root-immersive .ms-target-value {
+  color: var(--text-primary);
+  font-family: "DIN Alternate", sans-serif;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 52px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.widget-root-immersive .ms-target-unit {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  margin-bottom: 6px;
+  flex-shrink: 0;
+}
+
+.widget-root-immersive .ms-dial-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 276px;
+  height: 276px;
+  margin-top: 16px;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
+}
+
+.widget-root-immersive .ms-dial-ticks {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 276px;
+  height: 276px;
+}
+
+.widget-root-immersive .ms-dial-tick {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 0.5px);
+  width: 1px;
+  height: 6px;
+  background-color: var(--text-quaternary);
+  transform-origin: 0.5px 138px;
+}
+
+.widget-root-immersive .ms-dial-tick-major {
+  height: 10px;
+}
+
+.widget-root-immersive .ms-dial-pad {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 248px;
+  height: 248px;
+  border-radius: var(--radius-full);
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
+}
+
+.widget-root-immersive .ms-pulse-rings {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 276px;
+  height: 276px;
+}
+
+.widget-root-immersive .ms-pulse-ring {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  box-sizing: border-box;
+  width: 232px;
+  height: 232px;
+  border: 2px solid var(--cta-stop-bg);
+  border-radius: var(--radius-full);
+  opacity: 0;
+  flex-shrink: 0;
+}
+
+.widget-root-immersive .ms-pulse-ring-a {
+  animation: ms-pulse-ring 1.8s ease-out infinite;
+}
+
+.widget-root-immersive .ms-pulse-ring-b {
+  animation: ms-pulse-ring 1.8s ease-out 0.9s infinite;
+}
+
+.widget-root-immersive .ms-dial-face {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 232px;
+  height: 232px;
+  background-color: var(--cta-bg);
+  border-radius: var(--radius-full);
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
+}
+
+.widget-root-immersive .ms-dial-face-running {
+  box-sizing: border-box;
+  background-color: var(--cta-stop-bg);
+}
+
+.widget-root-immersive .ms-dial-label {
+  color: var(--text-inverse);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 30px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.widget-root-immersive .ms-dial-label-running {
+  color: var(--cta-stop-fg);
+}
+
+.widget-root-immersive .ms-result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
+}
+
+.widget-root-immersive .ms-result-easter {
+  gap: 10px;
+}
+
+.widget-root-immersive .ms-easter-badge {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--line-primary);
+  border-radius: var(--radius-full);
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
+}
+
+.widget-root-immersive .ms-easter-badge-motion {
+  animation: ms-easter-pop 0.45s ease-out 1;
+}
+
+.widget-root-immersive .ms-easter-badge-text {
+  color: var(--cta-bg);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.widget-root-immersive .ms-result-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
+}
+
+.widget-root-immersive .ms-result-dir {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
+}
+
+.widget-root-immersive .ms-result-dir-text {
+  color: var(--text-primary);
+  font-family: "DIN Alternate", sans-serif;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 52px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.widget-root-immersive .ms-result-value {
+  color: var(--text-primary);
+  font-family: "DIN Alternate", sans-serif;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 52px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.widget-root-immersive .ms-result-unit {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  margin-bottom: 6px;
+  flex-shrink: 0;
+}
+
+.widget-root-immersive .ms-result-grade {
+  font-family: "DouYin Sans", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.widget-root-immersive .ms-result-row-easter {
+  animation: ms-easter-pop 0.55s ease-out 1;
+}
+
+.widget-root-immersive .ms-result-grade-easter {
+  color: var(--cta-bg);
+}
+
+.widget-root-immersive .ms-result-grade-easter-motion {
+  animation: ms-easter-pulse 0.9s ease-in-out 2;
+}
+
+.widget-root-immersive .ms-easter-sub {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.widget-root-immersive .ms-result-grade-success {
+  color: var(--status-success);
+}
+
+.widget-root-immersive .ms-result-grade-neutral {
+  color: var(--text-primary);
+}
+
+.widget-root-immersive .ms-result-grade-warning {
+  color: var(--status-warning);
+}
+
+.widget-root-immersive .ms-result-grade-error {
+  color: var(--status-error);
+}
+
+.widget-root-immersive .ms-result-meta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
+}
+
+.widget-root-immersive .ms-result-meta-label {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.widget-root-immersive .ms-result-meta-num {
+  color: var(--text-primary);
+  font-family: "DIN Alternate", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.widget-root-immersive .ms-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 0 20px 8px;
+  box-sizing: border-box;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
+}
+
+.widget-root-immersive .ms-next-preview {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
+}
+
+.widget-root-immersive .ms-next-preview-label {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.widget-root-immersive .ms-next-preview-num {
+  color: var(--text-primary);
+  font-family: "DIN Alternate", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.widget-root-immersive .ms-next {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 168px;
+  height: 48px;
+  background-color: var(--cta-bg);
+  border-radius: var(--radius-full);
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
+}
+
+.widget-root-immersive .ms-next-text {
+  color: var(--cta-fg);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 30px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.widget-root-immersive .ms-report-btn {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  background-color: transparent;
+  border-width: 0;
+  border-color: transparent;
+  border-radius: 0;
+  flex-grow: 0;
+  flex-shrink: 0;
+  flex-basis: auto;
+}
+
+.widget-root-immersive .ms-report-text {
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 24px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.widget-root-immersive .ms-report-text-error {
+  color: var(--status-error);
+}
+
+@keyframes ms-pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+}
+
+@keyframes ms-glow-breathe {
+  0% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes ms-easter-pop {
+  0% {
+    transform: scale(0.82);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes ms-easter-pulse {
+  0% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.65;
+  }
+}

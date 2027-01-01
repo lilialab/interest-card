@@ -8,12 +8,12 @@ const RULES = [
 ]
 
 const TITLES = [
-  { range: '0–39', name: '干扰一戳就破' },
-  { range: '40–119', name: '干扰会晃神' },
-  { range: '120–299', name: '抗干扰练习生' },
-  { range: '300–599', name: '人形干扰过滤器' },
-  { range: '600–799', name: '干扰免疫体' },
-  { range: '≥800', name: '干扰绝缘体·外挂级' },
+  { range: '0–49', name: '入门 · 干扰一戳就破' },
+  { range: '50–149', name: '进阶 · 干扰会晃神' },
+  { range: '150–299', name: '熟练 · 抗干扰练习生' },
+  { range: '300–499', name: '高手 · 人形干扰过滤器' },
+  { range: '500–599', name: '大师 · 干扰免疫体' },
+  { range: '≥600', name: '传说 · 干扰绝缘体' },
 ]
 
 export default function Index() {

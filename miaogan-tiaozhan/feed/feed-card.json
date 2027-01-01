@@ -1,0 +1,23 @@
+{
+  "AppID": "tt13d865658d9cb26a01",
+  "CardAppID": "tt73c2057fed86d27222",
+  "PlanName": "秒感挑战 - 核心内容投放计划",
+  "TemplateType": 5,
+  "CardRenderMode": 1,
+  "TemplateStyleType": 6,
+  "DataFetchMode": "dynamic",
+  "PrimaryColor": "#0A0F0B",
+  "BgMusicUrl": "https://lf-aihub.douyinvod.com/obj/developer/card_7703969601052379938_ext/a1a7e4139985.mp3",
+  "Button": "查看报告",
+  "ContentInfoList": [
+    {
+      "PageIndex": "pages/index/index",
+      "PageURL": "https://www.iesdouyin.com/share/microapp/?token=RERDOTA2QjAyNzJBNzZueWV0emM3&share_channel=copy"
+    }
+  ],
+  "BgmConfig": {
+    "auto_play": true,
+    "landing_behavior": "pause",
+    "bgm_ducking_volume": 0.2
+  }
+}
