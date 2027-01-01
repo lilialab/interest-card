@@ -1,0 +1,18 @@
+{
+  "AppID": "tt27d6516bb990ed3f01",
+  "CardAppID": "tt57d92164c99f9d2d22",
+  "PlanName": "个人页作品 - 抗干扰挑战",
+  "TemplateType": 5,
+  "CardRenderMode": 1,
+  "TemplateStyleType": 6,
+  "DataFetchMode": "dynamic",
+  "PrimaryColor": "#0B0B11",
+  "BgMusicUrl": "https://lf-aihub.douyinvod.com/obj/developer/card_7725336631323216682_ext/95df8b448789.mp3",
+  "Button": "开始挑战",
+  "ContentInfoList": [
+    {
+      "PageIndex": "pages/index/index",
+      "PageURL": "https://www.iesdouyin.com/share/microapp/?token=RUFFNDA0QjI1QjgzNzZqdnB3MzZt&share_channel=copy"
+    }
+  ]
+}

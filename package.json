@@ -8,6 +8,6 @@
     "ic": "interest-card-cli"
   },
   "devDependencies": {
-    "@open-dy/interest-card-cli": "0.1.25"
+    "@open-dy/interest-card-cli": "0.1.29"
   }
 }

@@ -9,13 +9,13 @@ importers:
   .:
     devDependencies:
       '@open-dy/interest-card-cli':
-        specifier: 0.1.25
-        version: 0.1.25
+        specifier: 0.1.29
+        version: 0.1.29
 
 packages:
 
-  '@open-dy/interest-card-cli@0.1.25':
-    resolution: {integrity: sha512-q1PGVC7jTJrcpIRcm9+A8p6MXH8WNReJySUNZjLZUxccdfw84+dJhCLUSKk192GkPoqWS9aSTCS76ul+EBATZA==}
+  '@open-dy/interest-card-cli@0.1.29':
+    resolution: {integrity: sha512-ggazTIbTtJg/NgZo5kiHdv9wz8iiYYOLA9j416Dei8Ur+sqcgmT7KJCJK8MndaMHkrzM/xQg2KZ2EZECiA84wg==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -135,7 +135,7 @@ packages:
 
 snapshots:
 
-  '@open-dy/interest-card-cli@0.1.25':
+  '@open-dy/interest-card-cli@0.1.29':
     dependencies:
       playwright-core: 1.44.1
       qrcode: 1.5.4

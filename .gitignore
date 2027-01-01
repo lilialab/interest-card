@@ -6,3 +6,4 @@ vibe_images/
 .artifacts/
 .tmp/
 .agents/
+.claude/

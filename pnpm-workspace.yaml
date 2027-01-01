@@ -1,2 +1,2 @@
 minimumReleaseAgeExclude:
-  - '@open-dy/interest-card-cli@0.1.25'
+  - '@open-dy/interest-card-cli@0.1.25 || 0.1.27 || 0.1.29'

@@ -1,6 +1,6 @@
 # 兴趣卡项目协作协议（切片模式）
 
-本文件是本工程的本地协作约定，优先级高于 `.agents/skills/` 下的上游 skill。上游 skill 保留为参考资料库，不整体重写、不手动修改（CLI 会刷新 `.agents/skills/`）。
+本文件是本工程的本地协作约定，优先级高于当前工程内的上游 skill。上游 skill 由 CLI 随 `pull` 安装到当前工程（本机目前为 `<工程目录>/.cursor/skills/`，以 `pull --json` 返回的 `data.skills[].path` 为准），保留为参考资料库，不整体重写、不手动修改（CLI 会随升级刷新）；CLI 入口 skill 保留在全局 `~/.agents/skills/douyin-interest-card-cli/`。
 
 > 本文件只维护在父目录 `interest-card/`，不复制到各子工程；如确需同步到沙箱，可临时复制并在工程 `.gitignore` 忽略 `AGENTS.md`。
 
@@ -56,7 +56,7 @@ pnpm exec interest-card-cli precheck --dir ./<工程目录> --json
 pnpm exec interest-card-cli publish submit --dir ./<工程目录> --json
 ```
 
-- 登录、拉取、发布等交互命令先读 `.agents/skills/douyin-interest-card-cli/SKILL.md` 的对应小节再执行；授权链接、确认链接必须原样转给用户，不代点。
+- 登录、拉取、发布等交互命令先读 `~/.agents/skills/douyin-interest-card-cli/SKILL.md` 的对应小节再执行；授权链接、确认链接必须原样转给用户，不代点。
 - 会话开始时如执行版本检查用 `pnpm exec interest-card-cli upgrade --check --json`；提示需要升级时停下来告诉用户，由用户决定用 pnpm 更新 devDependency，**不要执行全局安装**。
 - 卡片工程的依赖、构建、校验都在沙箱执行：**不要**在子工程内执行其 `package.json` 里的 `build` / `dev` / `verify` 等脚本或安装依赖，也不要手改 `package.json` 或锁文件来加依赖；CLI 命令本身统一在父目录用 `pnpm exec interest-card-cli`（或 `pnpm ic`）运行。
 
@@ -79,32 +79,32 @@ pnpm exec interest-card-cli publish submit --dir ./<工程目录> --json
 
 ## 五、参考文档索引（按需局部读取）
 
-上游 skill 在 `.agents/skills/` 下，不整份读，只查对应部分：
+上游 skill 在当前工程的 `.cursor/skills/` 下（每次 `pull` 后以返回的 `data.skills[].path` 为准），不整份读，只查对应部分；工程内 skill 路径相对当前工程根目录，CLI 入口 skill 在全局 `~/.agents/skills/`：
 
 | 场景 | 查阅位置 |
 | --- | --- |
-| 本地 CLI 流程、push/verify/截图/发布 | `.agents/skills/douyin-interest-card-cli/SKILL.md`（按标题 Grep 后局部读） |
-| 素材上传、背景音乐、基础信息 | `.agents/skills/douyin-interest-card-cli/SKILL.md` + `references/basic-info.md`、`references/card-background.md`、`references/transparent-assets.md`、`references/media-fallback.md` |
-| 发布/审核/撤回/运营数据 | `.agents/skills/douyin-interest-card-cli/references/publish.md` |
-| 落地页结构、Taro 页面、Tailwind、隐私/基础信息 | `.agents/skills/douyin-interest-card-generate/references/microapp/microapp.md`（只读相关小节） |
-| 卡面结构、OpenCard 规范 | `.agents/skills/douyin-interest-card-generate/references/opencard/opencard.md` |
-| 卡面 TSX/DSL 写法 | `.agents/skills/douyin-interest-card-generate/references/opencard/taro-dsl.md` |
-| 卡面组件白名单 / Canvas | `.agents/skills/douyin-interest-card-generate/references/opencard/components.md` |
-| 卡面 CSS（Lynx 能力表） | `.agents/skills/douyin-interest-card-generate/references/opencard/rendering.md` |
-| 卡面运行时 API / `useCardTaro` | `.agents/skills/douyin-interest-card-capability/references/opencard/runtime.md` |
-| 审核规则 | `.agents/skills/douyin-interest-card-generate/references/microapp/audit-compliance.md` |
-| 首屏/性能 | `.agents/skills/douyin-interest-card-generate/references/common/first-screen.md`、`douyin-interest-card-optimize/SKILL.md` |
-| Canvas 2D / 3D | `.agents/skills/douyin-interest-card-generate/references/common/canvas-2d.md`、`canvas-3d.md` |
-| 视觉方向与素材流程 | `.agents/skills/douyin-interest-card-design/SKILL.md` + `references/visual-assets.md` |
-| 复刻游戏 / 游戏性能 | `.agents/skills/douyin-interest-card-game-remix/SKILL.md`、`douyin-interest-card-game-perf/SKILL.md` |
-| AI 能力接入 | `.agents/skills/douyin-interest-card-llm/SKILL.md` |
-| 前端组件 API 检索 | `.agents/skills/douyin-interest-card-capability/`（用 Grep 找具体 API，不读整目录） |
+| 本地 CLI 流程、push/verify/截图/发布 | `~/.agents/skills/douyin-interest-card-cli/SKILL.md`（按标题 Grep 后局部读） |
+| 素材上传、背景音乐、基础信息 | `~/.agents/skills/douyin-interest-card-cli/SKILL.md` + `references/basic-info.md`、`references/card-background.md`、`references/transparent-assets.md`、`references/media-fallback.md`（均在该 skill 目录下） |
+| 发布/审核/撤回/运营数据 | `~/.agents/skills/douyin-interest-card-cli/references/publish.md` |
+| 落地页结构、Taro 页面、Tailwind、隐私/基础信息 | `.cursor/skills/douyin-interest-card-generate/references/microapp/microapp.md`（只读相关小节） |
+| 卡面结构、OpenCard 规范 | `.cursor/skills/douyin-interest-card-generate/references/opencard/opencard.md` |
+| 卡面 TSX/DSL 写法 | `.cursor/skills/douyin-interest-card-generate/references/opencard/taro-dsl.md` |
+| 卡面组件白名单 / Canvas | `.cursor/skills/douyin-interest-card-generate/references/opencard/components.md` |
+| 卡面 CSS（Lynx 能力表） | `.cursor/skills/douyin-interest-card-generate/references/opencard/rendering.md` |
+| 卡面运行时 API / `useCardTaro` | `.cursor/skills/douyin-interest-card-capability/references/opencard/runtime.md` |
+| 审核规则 | `.cursor/skills/douyin-interest-card-generate/references/microapp/audit-compliance.md` |
+| 首屏/性能 | `.cursor/skills/douyin-interest-card-generate/references/common/first-screen.md`、`douyin-interest-card-optimize/SKILL.md` |
+| Canvas 2D / 3D | `.cursor/skills/douyin-interest-card-generate/references/common/canvas-2d.md`、`canvas-3d.md` |
+| 视觉方向与素材流程 | `.cursor/skills/douyin-interest-card-design/SKILL.md` + `references/visual-assets.md` |
+| 复刻游戏 / 游戏性能 | `.cursor/skills/douyin-interest-card-game-remix/SKILL.md`、`douyin-interest-card-game-perf/SKILL.md` |
+| AI 能力接入 | `.cursor/skills/douyin-interest-card-llm/SKILL.md` |
+| 前端组件 API 检索 | `.cursor/skills/douyin-interest-card-capability/`（用 Grep 找具体 API，不读整目录） |
 
 ## 六、父目录与多工程约定
 
-- 父目录 `interest-card/` 是本地 CLI + skills 外壳（`package.json`、`pnpm-lock.yaml`、`node_modules`、`.npmrc`、`.agents/skills`、本文件），同时充当多工程控制台，本身不对应任何具体卡片工程。
+- 父目录 `interest-card/` 是本地 CLI 外壳（`package.json`、`pnpm-lock.yaml`、`node_modules`、`.npmrc`、本文件），同时充当多工程控制台，本身不对应任何具体卡片工程。
 - 每个卡片工程是父目录下的独立子目录（如 `sezhun-tiaozhan/`），各自拉取后才有 `opencard/`、`src/`、`server/`、`feed/`、`config/`、`scripts/`、`.dycard/project.json`；多个工程可并存，具体列表用 `list` 或目录查看，不在本文件维护项目清单。
 - 每轮开始先确认本轮目标工程目录；工程命令统一在子命令后带 `--dir ./<工程目录>`（如 `pnpm exec interest-card-cli status --dir ./sezhun-tiaozhan --json`），不要跨工程混用；父目录外壳本身没有 `.dycard/project.json`，省略 `--dir` 会报 `CARD_NOT_LINKED`。登录、`list`、`pull` 等账号级命令不需要 `--dir`。
-- **搜索限制**：所有搜索/读文件必须限定到本轮具体子工程路径（如 `sezhun-tiaozhan/opencard/src`，仅为示例）；禁止在父目录全量 `glob` / `grep` / `find`，避免扫到其他工程、`node_modules`、`.agents/skills` 等目录。
+- **搜索限制**：所有搜索/读文件必须限定到本轮具体子工程路径（如 `sezhun-tiaozhan/opencard/src`，仅为示例）；禁止在父目录全量 `glob` / `grep` / `find`，避免扫到其他工程、`node_modules`、技能目录等目录。
 - **会话隔离**：每个工程或切片尽量新开会话，避免同一长对话累积多个工程的上下文。
 - 新拉取的工程先做 S0 勘察（只读），进入切片前先和用户确认本轮目标。
