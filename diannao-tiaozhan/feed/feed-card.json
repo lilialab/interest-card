@@ -1,0 +1,19 @@
+{
+  "AppID": "ttf55f83e26b1be50e01",
+  "CardAppID": "ttd559a3e44b1dc50622",
+  "PlanName": "电脑常识 - 电脑段位测试投放计划",
+  "TemplateType": 5,
+  "CardRenderMode": 1,
+  "TemplateStyleType": 6,
+  "DataFetchMode": "dynamic",
+  "PrimaryColor": "#0B120E",
+  "BgMusicUrl": "https://p9-dy.byteimg.com/obj/7e910003c4819b41823b",
+  "Button": "前往落地页",
+  "ContentInfoList": [
+    {
+      "PageIndex": "pages/index/index",
+      "PageURL": "https://www.iesdouyin.com/share/microapp/?token=QzJGODAxODg4OEEyNzZueWZmbTl2&share_channel=copy"
+    }
+  ],
+  "BgmConfig": { "auto_play": true, "landing_behavior": "pause", "bgm_ducking_volume": 0.2 }
+}

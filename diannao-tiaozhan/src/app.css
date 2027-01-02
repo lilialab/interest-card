@@ -1,0 +1,36 @@
+@import "weapp-tailwindcss";
+@import "@open-dy/vibecoding-sdk-taro/ui/tailwind.css";
+
+.landing-bg-glow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 360px;
+  background-image: radial-gradient(circle at 50% 0%, rgba(61, 240, 138, 0.12), rgba(11, 18, 14, 0));
+  pointer-events: none;
+}
+
+.landing-bg-grid {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-image: radial-gradient(rgba(61, 240, 138, 0.14) 1px, rgba(11, 18, 14, 0) 1px);
+  background-size: 24px 24px;
+  background-repeat: repeat;
+  pointer-events: none;
+}
+
+.landing-bg-scanlines {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.025) 0px, rgba(255, 255, 255, 0.025) 1px, rgba(11, 18, 14, 0) 1px, rgba(11, 18, 14, 0) 3px);
+  background-size: 100% 3px;
+  background-repeat: repeat;
+  pointer-events: none;
+}
