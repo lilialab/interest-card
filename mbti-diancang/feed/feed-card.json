@@ -1,0 +1,23 @@
+{
+  "AppID": "tt5ba42d19c5fed12d01",
+  "CardAppID": "ttbbaecd1325f4313922",
+  "PlanName": "MBTI 典藏版 - 人格测试投放计划",
+  "TemplateType": 5,
+  "CardRenderMode": 1,
+  "TemplateStyleType": 6,
+  "DataFetchMode": "dynamic",
+  "BgMusicUrl": "https://p9-dy.byteimg.com/obj/7e8500040da0f32998fa",
+  "Button": "查看图鉴",
+  "PrimaryColor": "#F3EDE1",
+  "ContentInfoList": [
+    {
+      "PageIndex": "pages/index/index",
+      "PageURL": "https://www.iesdouyin.com/share/microapp/?token=RDgzMUM2REU0MkFDNzZueWZnM2sz&share_channel=copy"
+    }
+  ],
+  "BgmConfig": {
+    "auto_play": true,
+    "landing_behavior": "pause",
+    "bgm_ducking_volume": 0.2
+  }
+}

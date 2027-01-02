@@ -1,0 +1,7 @@
+@import "weapp-tailwindcss";
+@import "@open-dy/vibecoding-sdk-taro/ui/tailwind.css";
+
+@theme {
+  --font-brand: "DouYin Sans", sans-serif;
+  --font-numeric: "DIN Alternate", sans-serif;
+}
